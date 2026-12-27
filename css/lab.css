@@ -1,0 +1,826 @@
+
+.lab-page {
+    min-height: 100vh;
+}
+
+.current-link {
+    color: white !important;
+}
+
+.lab-main {
+    width: min(1120px, 88%);
+    margin: 0 auto;
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.lab-intro {
+    padding: 90px 0 55px;
+    max-width: 720px;
+}
+
+.lab-intro h1 {
+    margin-top: 24px;
+    font-size: clamp(40px, 6vw, 65px);
+}
+
+.lab-intro p {
+    max-width: 610px;
+    margin-top: 23px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   EXECUTION WORKSPACE
+========================================= */
+
+.trace-workspace {
+    border: 1px solid var(--border);
+    background: #0d1422;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
+}
+
+.trace-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 27px;
+    border-bottom: 1px solid var(--border);
+    gap: 15px;
+}
+
+.panel-kicker,
+.panel-heading,
+.trace-language,
+.small-status {
+    font-family: "DM Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.panel-kicker,
+.panel-heading {
+    color: #8c9bb6;
+}
+
+.trace-header h2 {
+    font-size: 19px;
+    letter-spacing: -0.5px;
+    margin-top: 9px;
+}
+
+.trace-language {
+    color: var(--cyan);
+    background: rgba(66, 215, 232, 0.08);
+    padding: 9px 11px;
+    border-radius: 5px;
+}
+
+.trace-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.trace-panel {
+    min-width: 0;
+    padding: 23px;
+    border-bottom: 1px solid var(--border);
+}
+
+.source-panel,
+.memory-panel {
+    border-right: 1px solid var(--border);
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+
+.small-status {
+    color: #687a98;
+    font-size: 8px;
+}
+
+/* =========================================
+   SOURCE CODE
+========================================= */
+
+.source-code {
+    margin-top: 25px;
+    padding: 20px 15px;
+    background: #080e19;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+.source-line {
+    display: flex;
+    gap: 19px;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 10px;
+    border-left: 2px solid transparent;
+    color: #d8e2f5;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.source-line span {
+    color: #596a86;
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+}
+
+.source-line code {
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+}
+
+.source-line.active {
+    background: rgba(91, 125, 255, 0.12);
+    border-left-color: var(--blue);
+}
+
+.source-note {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 17px;
+    color: #8190aa;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.note-symbol {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--cyan);
+    background: rgba(66, 215, 232, 0.1);
+}
+
+/* =========================================
+   EXECUTION STAGE
+========================================= */
+
+.stage-content {
+    min-height: 260px;
+    padding: 30px 8px 5px;
+}
+
+.stage-icon {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    color: var(--cyan);
+    background: rgba(66, 215, 232, 0.1);
+    font-size: 22px;
+}
+
+.stage-category {
+    display: block;
+    margin-top: 23px;
+    color: var(--cyan);
+    font-family: "DM Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+.stage-content h3 {
+    margin-top: 10px;
+    font-size: 20px;
+    letter-spacing: -0.5px;
+}
+
+.stage-content > p {
+    margin-top: 12px;
+    max-width: 440px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.operation-box {
+    margin-top: 23px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.17);
+}
+
+.operation-box span {
+    display: block;
+    color: #71819e;
+    font-family: "DM Mono", monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.operation-box code {
+    display: block;
+    margin-top: 9px;
+    color: #a8c5ff;
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   MEMORY MODEL
+========================================= */
+
+.memory-content {
+    min-height: 170px;
+    margin-top: 20px;
+}
+
+.memory-empty {
+    padding: 30px 12px;
+    border: 1px dashed #293851;
+    border-radius: 7px;
+    color: #7888a3;
+    font-size: 11px;
+    text-align: center;
+}
+
+.memory-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding: 13px;
+    background: #111d30;
+    border: 1px solid #273750;
+    border-radius: 6px;
+}
+
+.memory-name {
+    color: #c09aff;
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+}
+
+.memory-reference {
+    color: #8293b0;
+    font-size: 9px;
+    text-align: right;
+}
+
+.memory-value {
+    color: var(--green);
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+}
+
+.panel-footnote {
+    color: #71809a;
+    font-size: 9px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+/* =========================================
+   PROGRAM OUTPUT
+========================================= */
+
+.terminal-content {
+    min-height: 170px;
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 7px;
+    background: #080e19;
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+    color: var(--green);
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.terminal-muted {
+    color: #75839c;
+}
+
+.terminal-line {
+    display: block;
+}
+
+/* =========================================
+   EXECUTION CONTROLS
+========================================= */
+
+.trace-controls {
+    padding: 20px 23px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.step-controls {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.control-button {
+    min-height: 39px;
+    padding: 0 15px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.control-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.secondary-control {
+    color: #b7c5dd;
+    background: #151f31;
+    border: 1px solid #293851;
+}
+
+.secondary-control:not(:disabled):hover {
+    border-color: #6685ff;
+}
+
+.primary-control {
+    color: white;
+    background: #5678f5;
+    border: 1px solid #6685ff;
+}
+
+.primary-control:not(:disabled):hover {
+    background: #7894ff;
+}
+
+.progress-track {
+    height: 4px;
+    background: #1b2940;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #5478f5, #51d8e8);
+    transition: width 0.3s ease;
+}
+
+/* =========================================
+   CUSTOM EXPERIMENT
+========================================= */
+
+.custom-experiment {
+    padding: 105px 0 25px;
+}
+
+.experiment-heading {
+    max-width: 680px;
+}
+
+.experiment-heading h2 {
+    margin-top: 20px;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.experiment-heading p {
+    max-width: 580px;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* Experiment card */
+
+.experiment-card {
+    margin-top: 35px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #0d1422;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.experiment-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.experiment-card-header h3 {
+    margin-top: 9px;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+}
+
+/* Input layout */
+
+.experiment-inputs {
+    display: flex;
+    align-items: flex-end;
+    gap: 17px;
+    margin-top: 30px;
+}
+
+.experiment-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.experiment-field label {
+    display: block;
+    margin-bottom: 11px;
+    color: #aab9d0;
+    font-size: 11px;
+}
+
+.experiment-field label span {
+    color: #c09aff;
+    font-family: "DM Mono", monospace;
+}
+
+.experiment-field input {
+    width: 100%;
+    height: 47px;
+    padding: 0 14px;
+    outline: none;
+    border: 1px solid #293851;
+    border-radius: 6px;
+    background: #080e19;
+    color: white;
+    font-family: "DM Mono", monospace;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.experiment-field input:focus {
+    border-color: #6685ff;
+    box-shadow: 0 0 0 3px rgba(86, 120, 245, 0.12);
+}
+
+.experiment-field input::-webkit-inner-spin-button,
+.experiment-field input::-webkit-outer-spin-button {
+    opacity: 1;
+}
+
+.experiment-operator {
+    padding-bottom: 13px;
+    color: var(--cyan);
+    font-family: "DM Mono", monospace;
+    font-size: 24px;
+}
+
+/* Generated source */
+
+.generated-program {
+    margin-top: 27px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #080e19;
+}
+
+.generated-program-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #1e2b40;
+}
+
+.generated-program-header > span:first-child {
+    color: #8292ad;
+    font-family: "DM Mono", monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.generated-program > code {
+    display: block;
+    margin-top: 17px;
+    color: #dce7fa;
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+    line-height: 2;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* Validation */
+
+.input-error {
+    min-height: 17px;
+    margin-top: 13px;
+    color: #ff818d;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.apply-button {
+    margin-top: 5px;
+    min-height: 43px;
+    padding: 0 20px;
+}
+
+/* =========================================
+   CONCEPTUAL INSTRUCTION SEQUENCE
+========================================= */
+
+.instruction-card {
+    margin-top: 20px;
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #101827;
+}
+
+.instruction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.instruction-header h3 {
+    margin-top: 9px;
+    font-size: 17px;
+}
+
+.instruction-description {
+    max-width: 650px;
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.instruction-list {
+    display: grid;
+    gap: 9px;
+    margin-top: 22px;
+}
+
+.instruction-empty {
+    padding: 25px 15px;
+    border: 1px dashed #293851;
+    border-radius: 7px;
+    color: #7888a3;
+    font-size: 11px;
+    text-align: center;
+}
+
+.instruction-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border: 1px solid #273750;
+    border-radius: 7px;
+    background: #0b1321;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.instruction-item.active {
+    border-color: #5678f5;
+    background: rgba(86, 120, 245, 0.12);
+}
+
+.instruction-number {
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: #192741;
+    color: #8fa8ff;
+    font-family: "DM Mono", monospace;
+    font-size: 9px;
+}
+
+.instruction-item.active .instruction-number {
+    background: #5678f5;
+    color: white;
+}
+
+.instruction-text {
+    color: #c5d2e8;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   EXPLANATION SECTION
+========================================= */
+
+.explanation-section {
+    padding: 100px 0;
+}
+
+.explanation-section h2 {
+    font-size: 37px;
+    margin-top: 20px;
+}
+
+.explanation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 38px;
+}
+
+.explanation-grid article {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #101827;
+}
+
+.explanation-grid article > span {
+    color: var(--cyan);
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+}
+
+.explanation-grid h3 {
+    margin-top: 20px;
+    font-size: 15px;
+}
+
+.explanation-grid p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.lab-footer {
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #8290a9;
+    font-family: "DM Mono", monospace;
+    font-size: 9px;
+}
+
+.lab-footer a:hover {
+    color: var(--cyan);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 700px) {
+
+    .lab-main {
+        width: 92%;
+    }
+
+    .lab-intro {
+        padding: 65px 0 40px;
+    }
+
+    .trace-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .source-panel,
+    .memory-panel {
+        border-right: none;
+    }
+
+    .trace-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stage-content {
+        min-height: auto;
+        padding-bottom: 20px;
+    }
+
+    .explanation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trace-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .step-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #run-all-button {
+        grid-column: 1 / -1;
+    }
+
+    .trace-controls > button {
+        align-self: flex-start;
+    }
+
+    .custom-experiment {
+        padding-top: 75px;
+    }
+
+    .experiment-card {
+        padding: 20px;
+    }
+
+    .experiment-inputs {
+        gap: 10px;
+    }
+
+    .experiment-field input {
+        height: 44px;
+    }
+
+    .instruction-card {
+        padding: 20px;
+    }
+
+    .explanation-section {
+        padding: 75px 0;
+    }
+
+    .explanation-section h2 {
+        font-size: 29px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 420px) {
+
+    .experiment-inputs {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .experiment-operator {
+        padding: 0;
+        text-align: center;
+    }
+
+    .experiment-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .instruction-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .trace-panel {
+        padding: 18px;
+    }
+
+    .trace-header {
+        padding: 20px;
+    }
+
+    .trace-controls {
+        padding: 18px;
+    }
+
+}

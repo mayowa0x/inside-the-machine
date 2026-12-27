@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b14">
+
+    <meta name="description" content="Explore how Python code is processed, executed, and produces output through an interactive execution laboratory.">
+
+    <title>Execution Lab — Inside the Machine</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/lab.css">
+
+    <script src="js/lab.js" defer></script>
+</head>
+
+<body class="lab-page">
+
+    <header class="navbar">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">⟨/⟩</span>
+            <span>INSIDE<span class="brand-muted">THE MACHINE</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html#journey">The Journey</a>
+            <a href="lab.html" class="current-link">Execution Lab</a>
+        </nav>
+
+        <a href="index.html" class="nav-cta">Back to home ↗</a>
+    </header>
+
+    <main class="lab-main">
+
+        <!-- INTRODUCTION -->
+
+        <section class="lab-intro">
+            <span class="section-index">INTERACTIVE LABORATORY / 01</span>
+
+            <h1>
+                Follow the journey<br>
+                <span class="gradient-text">of a line of code.</span>
+            </h1>
+
+            <p>
+                Step through a simplified model of Python execution.
+                Discover how source code becomes executable operations,
+                how objects are referenced, and how a result is produced.
+            </p>
+        </section>
+
+
+        <!-- EXECUTION TRACE -->
+
+        <section class="trace-workspace">
+
+            <div class="trace-header">
+                <div>
+                    <span class="panel-kicker">CURRENT EXPERIMENT</span>
+                    <h2>Basic arithmetic</h2>
+                </div>
+
+                <span class="trace-language">PYTHON / CPYTHON MODEL</span>
+            </div>
+
+
+            <div class="trace-grid">
+
+                <!-- SOURCE CODE -->
+
+                <section class="trace-panel source-panel">
+
+                    <div class="panel-heading">
+                        <span>01 / SOURCE CODE</span>
+                        <span class="small-status">PROGRAM</span>
+                    </div>
+
+                    <div class="source-code" id="source-code">
+
+                        <div class="source-line" data-line="1">
+                            <span>01</span>
+                            <code>x = 5</code>
+                        </div>
+
+                        <div class="source-line" data-line="2">
+                            <span>02</span>
+                            <code>y = x + 3</code>
+                        </div>
+
+                        <div class="source-line" data-line="3">
+                            <span>03</span>
+                            <code>print(y)</code>
+                        </div>
+
+                    </div>
+
+                    <div class="source-note">
+                        <span class="note-symbol">i</span>
+
+                        Follow each instruction as the execution model advances.
+                    </div>
+
+                </section>
+
+
+                <!-- EXECUTION STAGE -->
+
+                <section class="trace-panel stage-panel">
+
+                    <div class="panel-heading">
+                        <span>02 / EXECUTION STAGE</span>
+                        <span class="small-status" id="step-counter">STEP 0 / 6</span>
+                    </div>
+
+                    <div class="stage-content">
+
+                        <div class="stage-icon" id="stage-icon">⌘</div>
+
+                        <span class="stage-category" id="stage-category">
+                            READY
+                        </span>
+
+                        <h3 id="stage-title">
+                            The program is waiting.
+                        </h3>
+
+                        <p id="stage-description">
+                            Start the experiment to follow the journey
+                            from source code to output.
+                        </p>
+
+                        <div class="operation-box">
+                            <span>WHAT IS HAPPENING?</span>
+
+                            <code id="stage-operation">
+                                Awaiting first step...
+                            </code>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- MEMORY AND OUTPUT -->
+
+            <div class="trace-grid lower-grid">
+
+                <section class="trace-panel memory-panel">
+
+                    <div class="panel-heading">
+                        <span>03 / MEMORY MODEL</span>
+                        <span class="small-status">NAMESPACE</span>
+                    </div>
+
+                    <div class="memory-content" id="memory-content">
+
+                        <div class="memory-empty">
+                            No variables have been assigned yet.
+                        </div>
+
+                    </div>
+
+                    <p class="panel-footnote">
+                        Conceptual view of name-to-object references.
+                        This is not a physical RAM address map.
+                    </p>
+
+                </section>
+
+
+                <section class="trace-panel output-panel">
+
+                    <div class="panel-heading">
+                        <span>04 / PROGRAM OUTPUT</span>
+                        <span class="small-status" id="output-status">WAITING</span>
+                    </div>
+
+                    <div class="terminal-content" id="terminal-content">
+
+                        <span class="terminal-muted">
+                            Output will appear here.
+                        </span>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- EXECUTION CONTROLS -->
+
+            <div class="trace-controls">
+
+                <button
+                    class="control-button secondary-control"
+                    id="reset-button"
+                    type="button"
+                >
+                    ↺ Reset
+                </button>
+
+
+                <div class="step-controls">
+
+                    <button
+                        class="control-button secondary-control"
+                        id="previous-button"
+                        type="button"
+                        disabled
+                    >
+                        ← Previous
+                    </button>
+
+                    <button
+                        class="control-button primary-control"
+                        id="next-button"
+                        type="button"
+                    >
+                        Next step →
+                    </button>
+
+                    <button
+                        class="control-button secondary-control"
+                        id="run-all-button"
+                        type="button"
+                    >
+                        Run all ↗
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOM EXPERIMENT -->
+
+        <section class="custom-experiment">
+
+            <div class="experiment-heading">
+
+                <span class="section-index">YOUR TURN / 02</span>
+
+                <h2>
+                    Change the code.<br>
+                    <span class="gradient-text">Change the result.</span>
+                </h2>
+
+                <p>
+                    You are no longer limited to the example above.
+                    Choose your own numbers and watch the execution
+                    model update.
+                </p>
+
+            </div>
+
+
+            <div class="experiment-card">
+
+                <div class="experiment-card-header">
+
+                    <div>
+                        <span class="panel-kicker">CUSTOM PROGRAM</span>
+                        <h3>Build your own calculation</h3>
+                    </div>
+
+                    <span class="trace-language">PYTHON</span>
+
+                </div>
+
+
+                <div class="experiment-inputs">
+
+                    <div class="experiment-field">
+
+                        <label for="x-input">
+                            Starting value <span>x</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            id="x-input"
+                            value="5"
+                            min="-999"
+                            max="999"
+                            step="1"
+                        >
+
+                    </div>
+
+
+                    <div class="experiment-operator">
+                        +
+                    </div>
+
+
+                    <div class="experiment-field">
+
+                        <label for="add-input">
+                            Addition value
+                        </label>
+
+                        <input
+                            type="number"
+                            id="add-input"
+                            value="3"
+                            min="-999"
+                            max="999"
+                            step="1"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="generated-program">
+
+                    <div class="generated-program-header">
+                        <span>GENERATED PYTHON SOURCE</span>
+                        <span class="small-status">LIVE PREVIEW</span>
+                    </div>
+
+                    <code id="generated-code">x = 5
+y = x + 3
+print(y)</code>
+
+                </div>
+
+
+                <p
+                    class="input-error"
+                    id="input-error"
+                    role="alert"
+                    aria-live="polite"
+                ></p>
+
+
+                <button
+                    class="control-button primary-control apply-button"
+                    id="apply-experiment"
+                    type="button"
+                >
+                    Apply experiment →
+                </button>
+
+            </div>
+
+
+            <!-- CONCEPTUAL INSTRUCTIONS -->
+
+            <div class="instruction-card">
+
+                <div class="instruction-header">
+
+                    <div>
+                        <span class="panel-kicker">BEHIND THE SCENES</span>
+                        <h3>Conceptual instruction sequence</h3>
+                    </div>
+
+                    <span class="small-status">ILLUSTRATIVE</span>
+
+                </div>
+
+
+                <p class="instruction-description">
+                    These descriptions represent simplified operations
+                    associated with the program. They are not literal
+                    CPython bytecode instructions.
+                </p>
+
+
+                <div
+                    class="instruction-list"
+                    id="instruction-list"
+                >
+
+                    <div class="instruction-empty">
+                        Start the execution trace to inspect the operations.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXPLANATION -->
+
+        <section class="explanation-section">
+
+            <span class="section-index">UNDER THE HOOD</span>
+
+            <h2>What this model represents</h2>
+
+            <div class="explanation-grid">
+
+                <article>
+
+                    <span>01</span>
+
+                    <h3>Compilation</h3>
+
+                    <p>
+                        CPython parses source code and compiles it into
+                        bytecode. The exact bytecode depends on the
+                        Python implementation and version.
+                    </p>
+
+                </article>
+
+
+                <article>
+
+                    <span>02</span>
+
+                    <h3>Virtual machine</h3>
+
+                    <p>
+                        CPython's evaluation machinery executes bytecode.
+                        The operations shown in this experiment are
+                        simplified conceptual steps.
+                    </p>
+
+                </article>
+
+
+                <article>
+
+                    <span>03</span>
+
+                    <h3>Hardware</h3>
+
+                    <p>
+                        The interpreter itself runs as machine code on
+                        the host processor. This model does not simulate
+                        actual CPU instructions or physical memory.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <section class="lab-footer">
+
+            <a href="index.html">
+                ← Return to the introduction
+            </a>
+
+            <span>INSIDE THE MACHINE / EXECUTION LAB</span>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

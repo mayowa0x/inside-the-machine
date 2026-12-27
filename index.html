@@ -1,0 +1,665 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b14">
+
+    <title>Inside the Machine - Explore Code Execution</title>
+
+    <meta
+        name="description"
+        content="Discover what happens inside a computer when you run a line of Python code. Explore the interpreter, memory, CPU and output through interactive experiments."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- FAVICON -->
+<link rel="icon" type="image/svg+xml" href="assets/brand-icon.svg">
+<link rel="alternate icon" type="image/png" href="assets/brand-icon.png">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="#" class="brand">
+            <picture>
+                <source srcset="assets/brand-icon.svg" type="image/svg+xml">
+                <img
+                    class="brand-icon"
+                    src="assets/brand-icon.png"
+                    alt=""
+                    width="39"
+                    height="28"
+                    style="object-fit: contain;"
+                >
+            </picture>
+            <span>
+                INSIDE<span class="brand-muted">THE MACHINE</span>
+            </span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#journey">The Journey</a>
+            <a href="lab.html">Execution Lab</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#journey" class="nav-cta">
+            Start exploring <span>↗</span>
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    AN INTERACTIVE COMPUTER SCIENCE EXPERIENCE
+                </div>
+
+                <h1>
+                    You write the code.<br>
+                    <span class="gradient-text">What happens next?</span>
+                </h1>
+
+                <p class="hero-description">
+                    Every time you press Run, an invisible journey begins.
+                    Discover how your code moves through the interpreter,
+                    memory and processor before becoming an output.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="lab.html" class="primary-button">
+                        Enter the Execution Lab <span>→</span>
+                    </a>
+
+                    <a href="#journey" class="secondary-button">
+                        Explore the journey
+                    </a>
+
+                </div>
+
+                <div class="hero-note">
+                    <span class="note-line"></span>
+                    FROM SOURCE CODE TO MACHINE EXECUTION
+                </div>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <div class="visual-glow"></div>
+
+                <div class="code-window">
+
+                    <div class="window-header">
+
+                        <div class="window-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <span class="window-title">hello_world.py</span>
+
+                        <span class="language-tag">PYTHON</span>
+
+                    </div>
+
+                    <div class="code-content">
+
+                        <div class="code-line">
+                            <span class="line-number">01</span>
+                            <code>
+                                name = <span class="code-green">"Machine"</span>
+                            </code>
+                        </div>
+
+                        <div class="code-line active-line">
+                            <span class="line-number">02</span>
+                            <code>
+                                <span class="code-blue">print</span>(<span class="code-green">"Hello, "</span> + name)
+                            </code>
+                        </div>
+
+                        <div class="code-line">
+                            <span class="line-number">03</span>
+                            <code></code>
+                        </div>
+
+                    </div>
+
+                    <div class="execution-status">
+                        <span class="status-dot"></span>
+                        READY TO EXECUTE
+                    </div>
+
+                    <div class="code-output">
+
+                        <div class="output-heading">
+                            <span>TERMINAL OUTPUT</span>
+                            <span class="output-indicator">● LIVE</span>
+                        </div>
+
+                        <div class="output-text">
+                            <span class="terminal-symbol">›</span>
+                            Hello, Machine
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="floating-label label-interpreter">
+                    <span class="label-icon">01</span>
+                    <span>INTERPRETER</span>
+                    <span class="label-dot"></span>
+                </div>
+
+                <div class="floating-label label-memory">
+                    <span class="label-icon">02</span>
+                    <span>MEMORY</span>
+                    <span class="label-dot"></span>
+                </div>
+
+                <div class="floating-label label-cpu">
+                    <span class="label-icon">03</span>
+                    <span>PROCESSOR</span>
+                    <span class="label-dot"></span>
+                </div>
+
+            </div>
+
+
+            <div class="hero-bottom">
+                <span>01 / THE INVISIBLE JOURNEY</span>
+                <span>SCROLL TO EXPLORE ↓</span>
+            </div>
+
+        </section>
+
+
+        <!-- INTERACTIVE JOURNEY -->
+
+        <section class="intro section" id="journey">
+
+            <div class="section-heading">
+
+                <span class="section-index">
+                    01 — UNDERSTANDING EXECUTION
+                </span>
+
+                <h2>
+                    A single line.<br>
+                    <span class="muted-heading">An entire journey.</span>
+                </h2>
+
+                <p>
+                    Writing code is only the beginning. Before a result appears
+                    on your screen, several layers of a computer system work
+                    together to make it happen.
+                </p>
+
+                <p class="journey-instruction">
+                    SELECT ANY STAGE TO OPEN ITS INTERACTIVE LESSON
+                    <span>↘</span>
+                </p>
+
+            </div>
+
+
+            <div class="journey-grid">
+
+                <button
+                    class="journey-card"
+                    type="button"
+                    data-stage="0"
+                    aria-controls="journey-lesson"
+                    aria-expanded="false"
+                >
+                    <span class="card-number">01</span>
+                    <span class="card-icon purple-icon">⌨</span>
+                    <span class="journey-card-title">Source code</span>
+
+                    <span class="journey-card-description">
+                        Your instructions begin as human-readable programming language.
+                    </span>
+
+                    <span class="card-detail">THE INSTRUCTIONS</span>
+                    <span class="card-open">EXPLORE STAGE ↗</span>
+                </button>
+
+
+                <button
+                    class="journey-card"
+                    type="button"
+                    data-stage="1"
+                    aria-controls="journey-lesson"
+                    aria-expanded="false"
+                >
+                    <span class="card-number">02</span>
+                    <span class="card-icon blue-icon">⌘</span>
+                    <span class="journey-card-title">Interpreter</span>
+
+                    <span class="journey-card-description">
+                        Python processes your source code and compiles it to bytecode.
+                    </span>
+
+                    <span class="card-detail">THE TRANSLATION PROCESS</span>
+                    <span class="card-open">EXPLORE STAGE ↗</span>
+                </button>
+
+
+                <button
+                    class="journey-card"
+                    type="button"
+                    data-stage="2"
+                    aria-controls="journey-lesson"
+                    aria-expanded="false"
+                >
+                    <span class="card-number">03</span>
+                    <span class="card-icon cyan-icon">▦</span>
+                    <span class="journey-card-title">Memory</span>
+
+                    <span class="journey-card-description">
+                        Objects occupy memory, while variable names refer to those objects.
+                    </span>
+
+                    <span class="card-detail">THE DATA</span>
+                    <span class="card-open">EXPLORE STAGE ↗</span>
+                </button>
+
+
+                <button
+                    class="journey-card"
+                    type="button"
+                    data-stage="3"
+                    aria-controls="journey-lesson"
+                    aria-expanded="false"
+                >
+                    <span class="card-number">04</span>
+                    <span class="card-icon orange-icon">◈</span>
+                    <span class="journey-card-title">Processor</span>
+
+                    <span class="journey-card-description">
+                        The processor executes machine instructions that make computation possible.
+                    </span>
+
+                    <span class="card-detail">THE HARDWARE</span>
+                    <span class="card-open">EXPLORE STAGE ↗</span>
+                </button>
+
+
+                <button
+                    class="journey-card"
+                    type="button"
+                    data-stage="4"
+                    aria-controls="journey-lesson"
+                    aria-expanded="false"
+                >
+                    <span class="card-number">05</span>
+                    <span class="card-icon green-icon">↗</span>
+                    <span class="journey-card-title">Output</span>
+
+                    <span class="journey-card-description">
+                        The program's result is delivered to an output destination.
+                    </span>
+
+                    <span class="card-detail">THE RESULT</span>
+                    <span class="card-open">EXPLORE STAGE ↗</span>
+                </button>
+
+            </div>
+
+
+            <!-- LESSON EXPERIENCE -->
+
+            <section
+                class="journey-lesson"
+                id="journey-lesson"
+                hidden
+                aria-live="polite"
+                aria-labelledby="lesson-title"
+            >
+
+                <div class="lesson-topline">
+
+                    <span id="lesson-stage-label">STAGE 01 / 05</span>
+
+                    <button
+                        class="lesson-close"
+                        id="lesson-close"
+                        type="button"
+                    >
+                        CLOSE ×
+                    </button>
+
+                </div>
+
+
+                <div class="lesson-progress">
+                    <span id="lesson-progress-fill"></span>
+                </div>
+
+
+                <div class="lesson-heading">
+
+                    <span class="section-index" id="lesson-kicker">
+                        THE INSTRUCTIONS
+                    </span>
+
+                    <h2 id="lesson-title">Source code</h2>
+
+                    <p id="lesson-intro"></p>
+
+                </div>
+
+
+                <div class="lesson-content">
+
+                    <!-- EXPLANATION -->
+
+                    <article class="lesson-explanation">
+
+                        <span class="lesson-label">UNDER THE HOOD</span>
+
+                        <h3 id="lesson-explanation-title"></h3>
+
+                        <p id="lesson-explanation-text"></p>
+
+
+                        <div class="lesson-example">
+
+                            <span class="lesson-label">PYTHON EXAMPLE</span>
+
+                            <pre><code id="lesson-code"></code></pre>
+
+                        </div>
+
+
+                        <div class="lesson-fact">
+
+                            <span>KEY IDEA</span>
+
+                            <p id="lesson-fact-text"></p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- INTERACTIVE ACTIVITY -->
+
+                    <article class="lesson-activity">
+
+                        <span class="lesson-label">
+                            INTERACTIVE EXPLORATION
+                        </span>
+
+                        <h3 id="activity-title"></h3>
+
+                        <p id="activity-description"></p>
+
+                        <div id="activity-area"></div>
+
+                        <div
+                            class="activity-feedback"
+                            id="activity-feedback"
+                            role="status"
+                            aria-live="polite"
+                        >
+                            Try the activity to see what happens.
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- KNOWLEDGE CHECK -->
+
+                <article class="lesson-quiz">
+
+                    <span class="lesson-label">
+                        CHECK YOUR UNDERSTANDING
+                    </span>
+
+                    <h3 id="quiz-question"></h3>
+
+                    <div class="quiz-options" id="quiz-options"></div>
+
+                    <p
+                        class="quiz-feedback"
+                        id="quiz-feedback"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </article>
+
+
+                <!-- LESSON NAVIGATION -->
+
+                <div class="lesson-navigation">
+
+                    <button
+                        class="lesson-nav-button"
+                        id="lesson-previous"
+                        type="button"
+                    >
+                        ← Previous stage
+                    </button>
+
+                    <span id="lesson-nav-count">01 / 05</span>
+
+                    <button
+                        class="lesson-nav-button next"
+                        id="lesson-next"
+                        type="button"
+                    >
+                        Next stage →
+                    </button>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- FIRST EXPERIMENT -->
+
+        <section class="experiment section" id="explore">
+
+            <div class="experiment-heading">
+
+                <span class="section-index">
+                    02 — YOUR FIRST EXPERIMENT
+                </span>
+
+                <h2>
+                    Let's make something<br>
+                    <span class="gradient-text">happen.</span>
+                </h2>
+
+                <p>
+                    Change the value below and run the example.
+                    Watch how the program's output changes.
+                </p>
+
+            </div>
+
+
+            <div class="experiment-panel">
+
+                <div class="experiment-topbar">
+
+                    <div class="window-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <span>YOUR FIRST PROGRAM</span>
+
+                    <span class="language-tag">PYTHON</span>
+
+                </div>
+
+
+                <div class="editor-area">
+
+                    <label for="name-input">Enter a name</label>
+
+                    <input
+                        type="text"
+                        id="name-input"
+                        value="Machine"
+                        maxlength="30"
+                        autocomplete="off"
+                        placeholder="Enter a name..."
+                    >
+
+
+                    <div class="editor-code">
+
+                        <span class="editor-line-number">01</span>
+
+                        <code>
+                            name = <span class="code-green">"your_name"</span>
+                        </code>
+
+                        <span class="editor-line-number">02</span>
+
+                        <code>
+                            <span class="code-blue">print</span>(<span class="code-green">"Hello, "</span> + name)
+                        </code>
+
+                    </div>
+
+
+                    <button class="run-button" id="run-button">
+                        <span>▶</span> Run program
+                    </button>
+
+                </div>
+
+
+                <div class="experiment-output">
+
+                    <div class="output-heading">
+                        <span>PROGRAM OUTPUT</span>
+                        <span id="run-status">WAITING</span>
+                    </div>
+
+                    <div class="output-text" id="result">
+                        <span class="terminal-symbol">›</span>
+                        Your result will appear here.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <p class="experiment-disclaimer">
+                This first experiment demonstrates program input and output.
+                The full execution simulation is introduced in the Execution Lab.
+            </p>
+
+        </section>
+
+
+        <!-- ABOUT / THE BIGGER PICTURE -->
+
+        <section class="closing section" id="about">
+
+            <span class="section-index">
+                03 — ABOUT THIS EXPERIENCE
+            </span>
+
+            <h2>
+                Look beyond the code.<br>
+                <span class="gradient-text">Understand the machine.</span>
+            </h2>
+
+            <p>
+                Inside the Machine is an interactive computer science
+                experience designed to explain what happens behind the
+                scenes when a program runs.
+
+                Starting with Python, it explores how source code is
+                processed, how names and objects relate to memory,
+                how the processor executes instructions, and how
+                programs produce output.
+            </p>
+
+            <p>
+                Rather than simply presenting technical explanations,
+                this experience combines visual demonstrations,
+                interactive experiments, and knowledge checks to make
+                complex computing concepts easier to explore.
+            </p>
+
+            <a href="#journey" class="primary-button">
+                Explore the five stages <span>↑</span>
+            </a>
+
+        </section>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <a href="#" class="brand">
+            <picture>
+                <source srcset="assets/brand-icon.svg" type="image/svg+xml">
+                <img
+                    class="brand-icon"
+                    src="assets/brand-icon.png"
+                    alt=""
+                    width="39"
+                    height="28"
+                    style="object-fit: contain;"
+                >
+            </picture>
+            <span>
+                INSIDE<span class="brand-muted">THE MACHINE</span>
+            </span>
+        </a>
+
+        <span>AN INTERACTIVE EXPLORATION OF COMPUTER SCIENCE</span>
+
+        <span>BUILT TO UNDERSTAND.</span>
+
+    </footer>
+
+</body>
+</html>
